@@ -27,13 +27,12 @@ func (todos *Todos) add(title string) {
 	}
 
 	*todos = append(*todos, todo)
+	fmt.Println("Task Added!")
 }
 
 func (todos *Todos) validateIndex(index int) error {
 	if index < 0 || index >= len(*todos) {
-		err := errors.New("Invalid Index")
-		fmt.Println(err)
-		return err
+		return errors.New("invalid index")
 	}
 	return nil
 }
@@ -41,10 +40,12 @@ func (todos *Todos) validateIndex(index int) error {
 func (todos *Todos) delete(index int) error {
 	t := *todos
 	if err := t.validateIndex(index); err != nil {
-		return nil
+		return err
 	}
 
 	*todos = append(t[:index], t[index+1:]...)
+
+	fmt.Println("Task Deleted!")
 
 	return nil
 }
@@ -56,14 +57,16 @@ func (todos *Todos) toggle(index int) error {
 		return err
 	}
 
-	isCompleted := t[index].Completed
-
-	if !isCompleted {
-		completionTime := time.Now()
-		t[index].CompletedAt = &completionTime
+	if t[index].Completed {
+		t[index].Completed = false
+		t[index].CompletedAt = nil
+	} else {
+		now := time.Now()
+		t[index].Completed = true
+		t[index].CompletedAt = &now
 	}
 
-	t[index].Completed = !isCompleted
+	fmt.Println("Task Toggled!")
 
 	return nil
 }
@@ -77,6 +80,7 @@ func (todos *Todos) edit(index int, title string) error {
 
 	t[index].Title = title
 
+	fmt.Println("Task Toggled!")
 	return nil
 }
 
@@ -99,6 +103,5 @@ func (todos *Todos) print() {
 		table.AddRow(strconv.Itoa(index), t.Title, Completed, t.CreatedAt.Format(time.RFC1123), CompletedAt)
 
 	}
-	//table.AddRow("1", "Wake Up", "No", "Yesterday", "-")
 	table.Render()
 }
