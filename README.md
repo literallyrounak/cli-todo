@@ -32,7 +32,11 @@ go build cli-todo -o todo
 ## How to Use
 
 ```./todo -add "Task1"``` - Add any task
+
 ```./todo -list ``` - List out all the tasks
+
 ```./todo -toggle 0``` - Toggle Done/Not any task by their index
+
 ```./todo -edit 0:"NewTask1"``` - Edit any task by in format: index:"New Title"
+
 ```./todo -delete 0``` - Delete any task by their index
